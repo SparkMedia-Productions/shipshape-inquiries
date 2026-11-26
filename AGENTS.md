@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep shipment operations in authenticated server functions with database-enforced admin roles, and expose public tracking only through a tracking-number lookup function so shipment rows cannot be enumerated.
