@@ -14,16 +14,274 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string
+          read_at: string | null
+          subject: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message: string
+          read_at?: string | null
+          subject: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string
+          read_at?: string | null
+          subject?: string
+        }
+        Relationships: []
+      }
+      shipment_history: {
+        Row: {
+          created_at: string
+          id: string
+          location: string
+          remarks: string | null
+          shipment_id: string
+          status: Database["public"]["Enums"]["shipment_status"]
+          tracking_number: string
+          updated_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          location: string
+          remarks?: string | null
+          shipment_id: string
+          status: Database["public"]["Enums"]["shipment_status"]
+          tracking_number: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          location?: string
+          remarks?: string | null
+          shipment_id?: string
+          status?: Database["public"]["Enums"]["shipment_status"]
+          tracking_number?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shipment_history_shipment_id_fkey"
+            columns: ["shipment_id"]
+            isOneToOne: false
+            referencedRelation: "shipments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shipments: {
+        Row: {
+          additional_notes: string | null
+          charge_amount: number
+          contents: string
+          created_at: string
+          current_location: string
+          destination: string
+          estimated_delivery: string | null
+          id: string
+          origin: string
+          receiver_email: string | null
+          receiver_name: string | null
+          sender_name: string | null
+          status: Database["public"]["Enums"]["shipment_status"]
+          status_reason: string | null
+          tracking_number: string
+          updated_at: string
+        }
+        Insert: {
+          additional_notes?: string | null
+          charge_amount?: number
+          contents: string
+          created_at?: string
+          current_location: string
+          destination: string
+          estimated_delivery?: string | null
+          id?: string
+          origin: string
+          receiver_email?: string | null
+          receiver_name?: string | null
+          sender_name?: string | null
+          status?: Database["public"]["Enums"]["shipment_status"]
+          status_reason?: string | null
+          tracking_number: string
+          updated_at?: string
+        }
+        Update: {
+          additional_notes?: string | null
+          charge_amount?: number
+          contents?: string
+          created_at?: string
+          current_location?: string
+          destination?: string
+          estimated_delivery?: string | null
+          id?: string
+          origin?: string
+          receiver_email?: string | null
+          receiver_name?: string | null
+          sender_name?: string | null
+          status?: Database["public"]["Enums"]["shipment_status"]
+          status_reason?: string | null
+          tracking_number?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_create_shipment: {
+        Args: {
+          _additional_notes: string
+          _charge_amount: number
+          _contents: string
+          _current_location: string
+          _destination: string
+          _estimated_delivery: string
+          _origin: string
+          _receiver_email: string
+          _receiver_name: string
+          _sender_name: string
+          _status: Database["public"]["Enums"]["shipment_status"]
+          _status_reason: string
+          _tracking_number: string
+        }
+        Returns: {
+          additional_notes: string | null
+          charge_amount: number
+          contents: string
+          created_at: string
+          current_location: string
+          destination: string
+          estimated_delivery: string | null
+          id: string
+          origin: string
+          receiver_email: string | null
+          receiver_name: string | null
+          sender_name: string | null
+          status: Database["public"]["Enums"]["shipment_status"]
+          status_reason: string | null
+          tracking_number: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "shipments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_delete_shipment: { Args: { _id: string }; Returns: boolean }
+      admin_update_shipment: {
+        Args: {
+          _additional_notes: string
+          _charge_amount: number
+          _contents: string
+          _current_location: string
+          _destination: string
+          _estimated_delivery: string
+          _id: string
+          _origin: string
+          _receiver_email: string
+          _receiver_name: string
+          _remarks: string
+          _sender_name: string
+          _status: Database["public"]["Enums"]["shipment_status"]
+          _status_reason: string
+          _tracking_number: string
+        }
+        Returns: {
+          additional_notes: string | null
+          charge_amount: number
+          contents: string
+          created_at: string
+          current_location: string
+          destination: string
+          estimated_delivery: string | null
+          id: string
+          origin: string
+          receiver_email: string | null
+          receiver_name: string | null
+          sender_name: string | null
+          status: Database["public"]["Enums"]["shipment_status"]
+          status_reason: string | null
+          tracking_number: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "shipments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      claim_first_admin: { Args: never; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      mark_contact_message_read: {
+        Args: { _id: string; _read: boolean }
+        Returns: boolean
+      }
+      submit_contact_message: {
+        Args: {
+          _email: string
+          _full_name: string
+          _message: string
+          _subject: string
+        }
+        Returns: boolean
+      }
+      track_shipment: { Args: { _tracking_number: string }; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
+      shipment_status:
+        | "Pending"
+        | "Cleared"
+        | "In Transit"
+        | "Held by Customs"
+        | "Seized by Law Enforcement"
+        | "Delivered"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +408,16 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+      shipment_status: [
+        "Pending",
+        "Cleared",
+        "In Transit",
+        "Held by Customs",
+        "Seized by Law Enforcement",
+        "Delivered",
+      ],
+    },
   },
 } as const
