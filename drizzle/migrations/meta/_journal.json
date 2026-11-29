@@ -8,6 +8,13 @@
       "when": 1795854086881,
       "tag": "0000_mi_express_logistics_data",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795972924866,
+      "tag": "0001_mi_express_logistics_rpc_hardening",
+      "breakpoints": true
     }
   ]
 }

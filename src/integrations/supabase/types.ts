@@ -206,8 +206,92 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_create_shipment_v2: {
+        Args: {
+          _additional_notes: string
+          _charge_amount: number
+          _contents: string
+          _current_location: string
+          _destination: string
+          _estimated_delivery: string
+          _origin: string
+          _receiver_email: string
+          _receiver_name: string
+          _sender_name: string
+          _status: Database["public"]["Enums"]["shipment_status"]
+          _status_reason: string
+          _tracking_number: string
+        }
+        Returns: {
+          additional_notes: string | null
+          charge_amount: number
+          contents: string
+          created_at: string
+          current_location: string
+          destination: string
+          estimated_delivery: string | null
+          id: string
+          origin: string
+          receiver_email: string | null
+          receiver_name: string | null
+          sender_name: string | null
+          status: Database["public"]["Enums"]["shipment_status"]
+          status_reason: string | null
+          tracking_number: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "shipments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       admin_delete_shipment: { Args: { _id: string }; Returns: boolean }
       admin_update_shipment: {
+        Args: {
+          _additional_notes: string
+          _charge_amount: number
+          _contents: string
+          _current_location: string
+          _destination: string
+          _estimated_delivery: string
+          _id: string
+          _origin: string
+          _receiver_email: string
+          _receiver_name: string
+          _remarks: string
+          _sender_name: string
+          _status: Database["public"]["Enums"]["shipment_status"]
+          _status_reason: string
+          _tracking_number: string
+        }
+        Returns: {
+          additional_notes: string | null
+          charge_amount: number
+          contents: string
+          created_at: string
+          current_location: string
+          destination: string
+          estimated_delivery: string | null
+          id: string
+          origin: string
+          receiver_email: string | null
+          receiver_name: string | null
+          sender_name: string | null
+          status: Database["public"]["Enums"]["shipment_status"]
+          status_reason: string | null
+          tracking_number: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "shipments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_update_shipment_v2: {
         Args: {
           _additional_notes: string
           _charge_amount: number
