@@ -31,3 +31,4 @@ use the editor.
 
 ## Project architecture
 - Keep shipment operations in authenticated server functions with database-enforced admin roles, and expose public tracking only through a tracking-number lookup function so shipment rows cannot be enumerated.
+- For external hosting, use the provider's native TanStack Start adapter and avoid SPA fallbacks that can bypass server-rendered routes.
